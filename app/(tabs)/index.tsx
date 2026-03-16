@@ -1,75 +1,73 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from 'react';
+import { ScrollView, StyleSheet, Pressable } from 'react-native';
+import { useRouter } from 'expo-router';
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { SkiaNavMenu } from '@/components/SkiaNavMenu';
+
+const NAV_ITEMS = [
+  { label: 'Skia Demo', icon: 'SK', color: '#e94560' },
+  { label: 'Explore', icon: 'EX', color: '#0f3460' },
+];
 
 export default function HomeScreen() {
+  const router = useRouter();
+
+  const handleItemPress = (index: number) => {
+    switch (index) {
+      case 0:
+        router.push('/(tabs)/skia-demo');
+        break;
+      case 1:
+        router.push('/(tabs)/explore');
+        break;
+    }
+  };
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
+    <ScrollView contentContainerStyle={styles.scrollContent}>
+      <ThemedView style={styles.container}>
+        <ThemedText type="title" style={styles.title}>
+          Welcome
         </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
+        <ThemedText style={styles.subtitle}>
+          Navigate using the Skia menu below
         </ThemedText>
+
+        <Pressable onPress={() => handleItemPress(0)}>
+          <SkiaNavMenu
+            items={[NAV_ITEMS[0]]}
+            onItemPress={() => handleItemPress(0)}
+          />
+        </Pressable>
+        <Pressable onPress={() => handleItemPress(1)}>
+          <SkiaNavMenu
+            items={[NAV_ITEMS[1]]}
+            onItemPress={() => handleItemPress(1)}
+          />
+        </Pressable>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
+  scrollContent: {
+    flexGrow: 1,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  container: {
+    flex: 1,
+    paddingTop: 80,
+    paddingHorizontal: 0,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  title: {
+    paddingHorizontal: 20,
+    marginBottom: 4,
+  },
+  subtitle: {
+    paddingHorizontal: 20,
+    marginBottom: 20,
+    opacity: 0.6,
   },
 });
